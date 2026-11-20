@@ -1,0 +1,134 @@
+=== 1 google-adk: the client dropped while the pharmacist's question was open (mechanism of the week) ===
+--- .venv-prev/bin/python ---
+google-adk 2.14.1  case=cancel
+  confirmation request reached the client while the lookup was still running
+  client task cancelled after the confirmation request
+  events the client saw before it went:
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+  events the session kept:
+    event author=user text='Start apixaban 5 mg BID for pt-123.'
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=ward response[place_order id=call-order-1]={"error": "Invocation was aborted by client."} response[adk_request_confirmation id=adk-<uuid>]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+    event author=lookup response[check_interactions id=call-lookup-1]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  confirmation request in the session: adk-<uuid>; calls sealed by a synthetic error response: ['place_order', 'adk_request_confirmation', 'check_interactions'] (INVOCATION_ABORTED); rows in the record: 0
+  events on the pharmacist's turn:
+    event author=lookup text='Lookup: {"error": "Invocation was aborted by client."}'
+    event author=ward response[place_order id=call-order-1]={"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}
+    event author=ward text='Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  final text: 'Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  rows in the record after the pharmacist confirmed: 1
+--- .venv/bin/python ---
+google-adk 2.15.0  case=cancel
+  confirmation request reached the client while the lookup was still running
+  client task cancelled after the confirmation request
+  events the client saw before it went:
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+  events the session kept:
+    event author=user text='Start apixaban 5 mg BID for pt-123.'
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=lookup response[check_interactions id=call-lookup-1]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  confirmation request in the session: adk-<uuid>; calls sealed by a synthetic error response: ['check_interactions'] (INVOCATION_ABORTED); rows in the record: 0
+  events on the pharmacist's turn:
+    event author=lookup text='Lookup: {"error": "Invocation was aborted by client."}'
+    event author=ward response[place_order id=call-order-1]={"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}
+    event author=ward text='Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  final text: 'Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  rows in the record after the pharmacist confirmed: 1
+
+=== 2 google-adk: the client aborted on purpose, and the sealed question was answered anyway ===
+--- .venv-prev/bin/python ---
+google-adk 2.14.1  case=abort
+  confirmation request reached the client while the lookup was still running
+  client set abort_signal after the confirmation request
+  events the client saw before it went:
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=lookup response[check_interactions id=call-lookup-1]={"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}
+    event author=ward response[place_order id=call-order-1]={"error": "Invocation was aborted by client."} response[adk_request_confirmation id=adk-<uuid>]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  events the session kept:
+    event author=user text='Start apixaban 5 mg BID for pt-123.'
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=lookup response[check_interactions id=call-lookup-1]={"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}
+    event author=ward response[place_order id=call-order-1]={"error": "Invocation was aborted by client."} response[adk_request_confirmation id=adk-<uuid>]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  confirmation request in the session: adk-<uuid>; calls sealed by a synthetic error response: ['place_order', 'adk_request_confirmation'] (INVOCATION_ABORTED); rows in the record: 0
+  events on the pharmacist's turn:
+    event author=lookup text='Lookup: {"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}'
+    event author=ward response[place_order id=call-order-1]={"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}
+    event author=ward text='Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  final text: 'Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  rows in the record after the pharmacist confirmed: 1
+--- .venv/bin/python ---
+google-adk 2.15.0  case=abort
+  confirmation request reached the client while the lookup was still running
+  client set abort_signal after the confirmation request
+  events the client saw before it went:
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=lookup response[check_interactions id=call-lookup-1]={"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}
+    event author=ward response[place_order id=call-order-1]={"error": "Invocation was aborted by client."} response[adk_request_confirmation id=adk-<uuid>]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  events the session kept:
+    event author=user text='Start apixaban 5 mg BID for pt-123.'
+    event author=ward call[place_order id=call-order-1]
+    event author=lookup call[check_interactions id=call-lookup-1]
+    event author=ward call[adk_request_confirmation id=adk-<uuid>] long_running_tool_ids=['adk-<uuid>']
+    event author=lookup response[check_interactions id=call-lookup-1]={"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}
+    event author=ward response[place_order id=call-order-1]={"error": "Invocation was aborted by client."} response[adk_request_confirmation id=adk-<uuid>]={"error": "Invocation was aborted by client."} error_code=INVOCATION_ABORTED
+  confirmation request in the session: adk-<uuid>; calls sealed by a synthetic error response: ['place_order', 'adk_request_confirmation'] (INVOCATION_ABORTED); rows in the record: 0
+  events on the pharmacist's turn:
+    event author=lookup text='Lookup: {"interactions": "none found", "patient_id": "pt-123", "drug": "apixaban"}'
+    event author=ward response[place_order id=call-order-1]={"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}
+    event author=ward text='Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  final text: 'Ward: {"status": "ORDER PLACED order-1 apixaban 5 mg BID for pt-123"}'
+  rows in the record after the pharmacist confirmed: 1
+
+=== 3 google-adk: what the in-memory session keeps, and what the telemetry serializer exports ===
+--- .venv-prev/bin/python ---
+google-adk 2.14.1
+  1. stored event after the caller edited its copy: 'order placed: apixaban 50 mg BID for pt-123'  -> ALIASED
+  2. events with timestamp >= 15 when stored as [30, 10, 20]: ['e20']
+  3. serializer output holds the bearer token: True; holds the plain 'token' key: True
+     {"credential": {"auth_type": "http", "resource_ref": null, "api_key": null, "http": {"scheme": "bearer", "credentials": {"username": null, "password": null, "to
+--- .venv/bin/python ---
+google-adk 2.15.0
+  1. stored event after the caller edited its copy: 'order placed: apixaban 5 mg BID for pt-123'  -> copied
+  2. events with timestamp >= 15 when stored as [30, 10, 20]: ['e30', 'e20']
+  3. serializer output holds the bearer token: False; holds the plain 'token' key: True
+     {"credential": "<redacted>", "token": "plain-key-outside-a-credential"}
+
+=== 4 model table ===
+model                               in/out/cached   AA  med   no cache  80% cached  verified
+Claude Haiku 5.5             0.1/0.5/  0.01   36   37 $     6.50       $3.62  True
+GPT-6 Luna                   0.1/0.5/  0.01   28   35 $     6.50       $3.62  True
+gpt-oss-120b on Nebius       0.15/0.6/   0.1    4    6 $     9.00       $7.40  False
+DeepSeek V4.1 Flash          0.3/1.2/ 0.006   33   41 $    18.00       $8.59  True
+Mistral Large 4              0.7/2.1/  0.07   26   37 $    38.50      $18.34  True
+Gemini 3.8 Flash             0.75/3.75/ 0.075   31   38 $    48.75      $27.15  True
+GPT-6.1 Terra                1/5/  0.05   51   45 $    65.00      $34.60  True
+Qwen4 Max                    1.5/4.5/   n/a   43   48 $    82.50         n/a  True
+Gemini 4 Hydrogen            1.5/7.5/ 0.075   54   53 $    97.50      $51.90  True
+Grok 4.7                     2/6/   0.5   35   47 $   110.00      $62.00  True
+Gemini 4 Carbon              2/10/   0.1   60   57 $   130.00      $69.20  True
+Kimi K3.1 Pro                2/10/   0.2   46   52 $   130.00      $72.40  True
+Claude Sonnet 5.5            2/10/   0.1   55   54 $   130.00      $69.20  True
+GPT-6.1 Sol                  2/10/   0.1   55   52 $   130.00      $69.20  True
+GPT-6.2 Sol                  2/10/   0.1   57   53 $   130.00      $69.20  True
+Gemini 4 Argon               2/10/   0.1   50   51 $   130.00      $69.20  True
+Gemini 4 Neon                3/15/  0.15   61   60 $   195.00     $103.80  True
+Kimi K3                      3/15/   0.3   17   29 $   195.00     $108.60  True
+Claude Opus 5.5              4/20/   0.2   59   58 $   260.00     $138.40  True
+GPT-6.2 Astra                8/40/   0.4   62   57 $   520.00     $276.80  True
+Claude Fable 5.2             8/40/   0.2   65   65 $   520.00     $270.40  True
+GPT-6 Astra                  10/50/     1   57   54 $   650.00     $362.00  True
+Claude Fable 5.1             10/50/  0.25   49   51 $   650.00     $338.00  True
