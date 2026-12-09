@@ -1,0 +1,124 @@
+=== 1 langgraph, the id of a message on the updates stream, in the saved write, in the state and in a fork; then a crash between a write and its checkpoint (mechanism of the week) ===
+--- .venv-prev/bin/python ---
+langgraph 1.2.24  langchain-core 1.8.5  fork=update
+  id on the HumanMessage object before invoke:        None
+  ids seen on the updates stream:                     {'ai': ['dd82a6c9…4409', 'c2f7e4ea…a648'], 'tool': ['f0df1daa…afec']}
+  id on the HumanMessage object after invoke:         ed39a0c1…b8a1
+  ids in the saved writes (checkpointer):             ['clinician=ed39a0c1…b8a1', 'ai=dd82a6c9…4409', 'tool=None', 'ai=c2f7e4ea…a648']
+  input checkpoint channel_values messages:           empty  (next=('__start__',))
+  ids in get_state after the run:                     [('clinician', 'ed39a0c1…b8a1'), ('ai', 'dd82a6c9…4409'), ('tool', 'f0df1daa…afec'), ('ai', 'c2f7e4ea…a648')]
+  same ids on a second get_state:                     True
+  ids in the fork from the post-lookup checkpoint:    [('clinician', 'ed39a0c1…b8a1'), ('ai', 'dd82a6c9…4409'), ('tool', 'f0df1daa…afec')]
+  per message, stream = saved = state = fork ?
+    clinician first id: state=ed39a0c1…b8a1 fork=ed39a0c1…b8a1  stream agrees: True  fork agrees: True
+    ai        first id: state=dd82a6c9…4409 fork=dd82a6c9…4409  stream agrees: True  fork agrees: True
+    tool      first id: state=f0df1daa…afec fork=f0df1daa…afec  stream agrees: True  fork agrees: True
+  -- crash between a node's write and the step's checkpoint, then resume --
+  run 1 raised: RuntimeError('worker lost'); updates streamed before the crash: {'triage': 'None'}
+  pending writes held by the checkpointer after the crash: ['ai=None', 'clinician=9e37ae17…e412']
+  ids in get_state after the resume:                  [('clinician', '9e37ae17…e412'), ('ai', '289bbbbe…3e67'), ('tool', 'b34ae669…61e5'), ('tool', 'a2cdbd50…47b6'), ('ai', '218a1f41…18f3')]
+  triage message: streamed id None ; id after resume 289bbbbe…3e67 ; same: False
+--- .venv-mixed/bin/python ---
+langgraph 1.2.25  langchain-core 1.8.5  fork=update
+  id on the HumanMessage object before invoke:        None
+  ids seen on the updates stream:                     {'ai': ['c3b52c21…4859', '71b69af5…eb9b'], 'tool': ['14e7d2e6…0218']}
+  id on the HumanMessage object after invoke:         24f056b6…bb4b
+  ids in the saved writes (checkpointer):             ['clinician=24f056b6…bb4b', 'ai=c3b52c21…4859', 'tool=14e7d2e6…0218', 'ai=71b69af5…eb9b']
+  input checkpoint channel_values messages:           empty  (next=('__start__',))
+  ids in get_state after the run:                     [('clinician', '24f056b6…bb4b'), ('ai', 'c3b52c21…4859'), ('tool', '14e7d2e6…0218'), ('ai', '71b69af5…eb9b')]
+  same ids on a second get_state:                     True
+  ids in the fork from the post-lookup checkpoint:    [('clinician', '24f056b6…bb4b'), ('ai', 'c3b52c21…4859'), ('tool', '14e7d2e6…0218')]
+  per message, stream = saved = state = fork ?
+    clinician first id: state=24f056b6…bb4b fork=24f056b6…bb4b  stream agrees: True  fork agrees: True
+    ai        first id: state=c3b52c21…4859 fork=c3b52c21…4859  stream agrees: True  fork agrees: True
+    tool      first id: state=14e7d2e6…0218 fork=14e7d2e6…0218  stream agrees: True  fork agrees: True
+  -- crash between a node's write and the step's checkpoint, then resume --
+  run 1 raised: RuntimeError('worker lost'); updates streamed before the crash: {'triage': '3e8d47c6…6a4f'}
+  pending writes held by the checkpointer after the crash: ['ai=3e8d47c6…6a4f', 'clinician=9f830277…bd05']
+  ids in get_state after the resume:                  [('clinician', '9f830277…bd05'), ('ai', '3e8d47c6…6a4f'), ('tool', '1b5515b8…3a13'), ('tool', 'eeafd0e7…78c5'), ('ai', 'f3a53bf8…5b70')]
+  triage message: streamed id 3e8d47c6…6a4f ; id after resume 3e8d47c6…6a4f ; same: True
+--- .venv/bin/python ---
+langgraph 1.2.25  langchain-core 1.9.0  fork=update
+  id on the HumanMessage object before invoke:        lc_9d4ae…3fdf
+  ids seen on the updates stream:                     {'ai': ['lc_21a03…c66b', 'lc_56204…5f05'], 'tool': ['lc_8607d…253a']}
+  id on the HumanMessage object after invoke:         lc_9d4ae…3fdf
+  ids in the saved writes (checkpointer):             ['clinician=lc_9d4ae…3fdf', 'ai=lc_21a03…c66b', 'tool=lc_8607d…253a', 'ai=lc_56204…5f05']
+  input checkpoint channel_values messages:           empty  (next=('__start__',))
+  ids in get_state after the run:                     [('clinician', 'lc_9d4ae…3fdf'), ('ai', 'lc_21a03…c66b'), ('tool', 'lc_8607d…253a'), ('ai', 'lc_56204…5f05')]
+  same ids on a second get_state:                     True
+  ids in the fork from the post-lookup checkpoint:    [('clinician', 'lc_9d4ae…3fdf'), ('ai', 'lc_21a03…c66b'), ('tool', 'lc_8607d…253a')]
+  per message, stream = saved = state = fork ?
+    clinician first id: state=lc_9d4ae…3fdf fork=lc_9d4ae…3fdf  stream agrees: True  fork agrees: True
+    ai        first id: state=lc_21a03…c66b fork=lc_21a03…c66b  stream agrees: True  fork agrees: True
+    tool      first id: state=lc_8607d…253a fork=lc_8607d…253a  stream agrees: True  fork agrees: True
+  -- crash between a node's write and the step's checkpoint, then resume --
+  run 1 raised: RuntimeError('worker lost'); updates streamed before the crash: {'triage': 'lc_ffafd…767b'}
+  pending writes held by the checkpointer after the crash: ['ai=lc_ffafd…767b', 'clinician=lc_b1ad7…351a']
+  ids in get_state after the resume:                  [('clinician', 'lc_b1ad7…351a'), ('ai', 'lc_ffafd…767b'), ('tool', 'lc_5c37d…4f9e'), ('tool', 'lc_ce046…5d66'), ('ai', 'lc_b3be5…b82f')]
+  triage message: streamed id lc_ffafd…767b ; id after resume lc_ffafd…767b ; same: True
+
+=== 2 the same, forking by replaying the earlier checkpoint instead of update_state ===
+--- .venv-prev/bin/python ---
+langgraph 1.2.24  langchain-core 1.8.5  fork=replay
+  id on the HumanMessage object before invoke:        None
+  ids seen on the updates stream:                     {'ai': ['9d52d32f…6cb8', '714b5606…abf3'], 'tool': ['c485ab4e…f094']}
+  id on the HumanMessage object after invoke:         aa010e5b…6c92
+  ids in the saved writes (checkpointer):             ['clinician=aa010e5b…6c92', 'ai=9d52d32f…6cb8', 'tool=None', 'ai=714b5606…abf3']
+  input checkpoint channel_values messages:           empty  (next=('__start__',))
+  ids in get_state after the run:                     [('clinician', 'aa010e5b…6c92'), ('ai', '9d52d32f…6cb8'), ('tool', 'c485ab4e…f094'), ('ai', '714b5606…abf3')]
+  same ids on a second get_state:                     True
+  ids in the fork from the post-lookup checkpoint:    [('clinician', 'aa010e5b…6c92'), ('ai', '9d52d32f…6cb8'), ('tool', 'c485ab4e…f094'), ('ai', 'edba6f7a…b7b8')]
+  per message, stream = saved = state = fork ?
+    clinician first id: state=aa010e5b…6c92 fork=aa010e5b…6c92  stream agrees: True  fork agrees: True
+    ai        first id: state=9d52d32f…6cb8 fork=9d52d32f…6cb8  stream agrees: True  fork agrees: True
+    tool      first id: state=c485ab4e…f094 fork=c485ab4e…f094  stream agrees: True  fork agrees: True
+  -- crash between a node's write and the step's checkpoint, then resume --
+  run 1 raised: RuntimeError('worker lost'); updates streamed before the crash: {'triage': 'None'}
+  pending writes held by the checkpointer after the crash: ['ai=None', 'clinician=36ba561f…f1cc']
+  ids in get_state after the resume:                  [('clinician', '36ba561f…f1cc'), ('ai', 'd03501e3…d941'), ('tool', 'eec0b22a…c153'), ('tool', '1654f02a…8d47'), ('ai', 'c109477b…cbaf')]
+  triage message: streamed id None ; id after resume d03501e3…d941 ; same: False
+--- .venv/bin/python ---
+langgraph 1.2.25  langchain-core 1.9.0  fork=replay
+  id on the HumanMessage object before invoke:        lc_23db1…c70e
+  ids seen on the updates stream:                     {'ai': ['lc_513a9…b66b', 'lc_ad314…60bf'], 'tool': ['lc_65d9f…f29e']}
+  id on the HumanMessage object after invoke:         lc_23db1…c70e
+  ids in the saved writes (checkpointer):             ['clinician=lc_23db1…c70e', 'ai=lc_513a9…b66b', 'tool=lc_65d9f…f29e', 'ai=lc_ad314…60bf']
+  input checkpoint channel_values messages:           empty  (next=('__start__',))
+  ids in get_state after the run:                     [('clinician', 'lc_23db1…c70e'), ('ai', 'lc_513a9…b66b'), ('tool', 'lc_65d9f…f29e'), ('ai', 'lc_ad314…60bf')]
+  same ids on a second get_state:                     True
+  ids in the fork from the post-lookup checkpoint:    [('clinician', 'lc_23db1…c70e'), ('ai', 'lc_513a9…b66b'), ('tool', 'lc_65d9f…f29e'), ('ai', 'lc_3b81c…5034')]
+  per message, stream = saved = state = fork ?
+    clinician first id: state=lc_23db1…c70e fork=lc_23db1…c70e  stream agrees: True  fork agrees: True
+    ai        first id: state=lc_513a9…b66b fork=lc_513a9…b66b  stream agrees: True  fork agrees: True
+    tool      first id: state=lc_65d9f…f29e fork=lc_65d9f…f29e  stream agrees: True  fork agrees: True
+  -- crash between a node's write and the step's checkpoint, then resume --
+  run 1 raised: RuntimeError('worker lost'); updates streamed before the crash: {'triage': 'lc_5b668…1d4d'}
+  pending writes held by the checkpointer after the crash: ['ai=lc_5b668…1d4d', 'clinician=lc_28d62…30eb']
+  ids in get_state after the resume:                  [('clinician', 'lc_28d62…30eb'), ('ai', 'lc_5b668…1d4d'), ('tool', 'lc_c0530…d0b0'), ('tool', 'lc_e199f…d59a'), ('ai', 'lc_b2806…62d4')]
+  triage message: streamed id lc_5b668…1d4d ; id after resume lc_5b668…1d4d ; same: True
+
+=== 3 model table ===
+model                               in/out/cached   AA  med   no cache  80% cached  verified
+Claude Haiku 5.5             0.1/0.5/  0.01   37   37 $     6.50       $3.62  True
+GPT-6 Luna                   0.1/0.5/  0.01   28   35 $     6.50       $3.62  True
+gpt-oss-120b on Nebius       0.15/0.6/   0.1    4    6 $     9.00       $7.40  False
+DeepSeek V4.1 Flash          0.3/1.2/ 0.006   32   41 $    18.00       $8.59  True
+Mistral Large 4              0.7/2.1/  0.07   26   37 $    38.50      $18.34  True
+Gemini 3.8 Flash             0.75/3.75/ 0.075   31   38 $    48.75      $27.15  True
+GPT-6.1 Terra                1/5/  0.05   51   45 $    65.00      $34.60  True
+Qwen4 Max                    1.5/4.5/   n/a   43   48 $    82.50         n/a  True
+Gemini 4 Hydrogen            1.5/7.5/ 0.075   54   53 $    97.50      $51.90  True
+Grok 4.7                     2/6/   0.5   35   47 $   110.00      $62.00  True
+Kimi K3.1 Pro                2/10/   0.2   47   52 $   130.00      $72.40  True
+Claude Sonnet 5.5            2/10/   0.1   55   54 $   130.00      $69.20  True
+GPT-6.1 Sol                  2/10/   0.1   55   52 $   130.00      $69.20  True
+GPT-6.2 Sol                  2/10/   0.1   57   53 $   130.00      $69.20  True
+Gemini 4 Neon                3/15/  0.15   62   60 $   195.00     $103.80  True
+Kimi K3                      3/15/   0.3   17   29 $   195.00     $108.60  True
+Gemini 4 Carbon              4/20/   0.2   60   57 $   260.00     $138.40  True
+Gemini 4 Argon               4/20/   0.2   51   51 $   260.00     $138.40  True
+Claude Opus 5.5              4/20/   0.2   59   58 $   260.00     $138.40  True
+Claude Fable 5.2             8/40/   0.2   65   65 $   520.00     $270.40  True
+GPT-6.2 Astra                8/40/   0.4   62   57 $   520.00     $276.80  True
+Claude Fable 5.1             10/50/  0.25   50   51 $   650.00     $338.00  True
+GPT-6 Astra                  10/50/     1   57   54 $   650.00     $362.00  True

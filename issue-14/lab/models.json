@@ -1,0 +1,425 @@
+{
+ "issue": 14,
+ "week_ending": "2026-12-04",
+ "prices_read": "2026-12-04",
+ "read_on": "2026-12-04",
+ "workload": "10,000 docs x (4,000 in + 500 out) tokens",
+ "aa_index": "v5.0.2 (printed on every AA page read 4 Dec 2026: methodology, leaderboard, Healthcare & Medical index, HealthBench Professional and all model pages); unchanged from 27 Nov; version history still ends at 5.0.2, November 2026 to current",
+ "med_index": "Healthcare & Medical Index read 4 Dec 2026 from artificialanalysis.ai/indexes/healthcare-and-medical (AA-Omniscience v1.1 Health Accuracy 25%, AA-Briefcase v1.1 25%, MLCR-AA 15%, AutomationBench Support & Ops 15%, Health Non-Hallucination 10%, HLE-Diamond 10%); default view 28 of 126 models (was 28 of 122); no score changed",
+ "models": [
+  {
+   "model": "Claude Haiku 5.5",
+   "id": "claude-haiku-5-5",
+   "licence": "closed",
+   "price": {
+    "in": 0.1,
+    "out": 0.5,
+    "cached": 0.01
+   },
+   "aa": 37,
+   "med": 37,
+   "verified": true,
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "note": "unchanged; 5-minute cache write 0.125, 1-hour 0.20; prompts over 100,000 tokens pay 0.50/2.50/0.05; AA 37 (max, 36.54, up from 36 under v5.0.2); Healthcare & Medical 37 (37.50); HealthBench Professional 58.4%",
+   "this_week": "price unchanged 0.10/0.50/0.01; AA 37 and Med 37 unchanged; HealthBench Professional 58.4% unchanged",
+   "cost_10k_docs_no_cache": 6.5,
+   "cost_10k_docs_80pct_cached": 3.62
+  },
+  {
+   "model": "GPT-6 Luna",
+   "id": "gpt-6-luna",
+   "licence": "closed",
+   "price": {
+    "in": 0.1,
+    "out": 0.5,
+    "cached": 0.01
+   },
+   "aa": 28,
+   "med": 35,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged; 30m cache write 0.125, 12h 0.25; long context 0.20/0.75/0.02; Flex 0.05/0.25/0.005, and the page now says Flex 'remains available on the models listed here as we wind down the beta', with no retirement date yet; background windows 30%/40% below Standard; AA 28 (max, 27.86); Healthcare & Medical 35 (34.82); HealthBench Professional 61.9%",
+   "this_week": "price unchanged; Flex wind-down footnote still printed; AA 28 and Med 35 unchanged; still the cheapest HealthBench Professional run on AA's page ($0.0041)",
+   "cost_10k_docs_no_cache": 6.5,
+   "cost_10k_docs_80pct_cached": 3.62
+  },
+  {
+   "model": "gpt-oss-120b on Nebius",
+   "id": "gpt-oss-120b",
+   "licence": "open, Apache 2.0",
+   "price": {
+    "in": 0.15,
+    "out": 0.6,
+    "cached": 0.1
+   },
+   "aa": 4,
+   "med": 6,
+   "verified": false,
+   "src": "https://tokenfactory.nebius.com/model-catalog.md",
+   "note": "UNVERIFIED for a fourth week: tokenfactory.nebius.com returns 403 from Cloudflare, nebius.com/prices-ai-studio and /pricing 404, nebius.com/prices (200) prints no figure without a browser, docs.tokenfactory.nebius.com has no price page, api.tokenfactory.nebius.com/v1/models 401; 0.15/0.60/0.10 is carried; AA's providers page lists Nebius (Base) at 0.15/0.60 with no cache-hit price; not on the Token Factory 24 Dec deprecation list; AA 4 (High, 3.82); Healthcare & Medical 6 (5.79)",
+   "this_week": "UNVERIFIED for a fourth week: tokenfactory.nebius.com 403, nebius.com/prices-ai-studio and /pricing 404, nebius.com/prices renders no figures without a browser; AA's providers page now prints Nebius at 0.15/0.60 with no cache-hit price, so the carried 0.10 has no live source; not on the 24 Dec deprecation list",
+   "cost_10k_docs_no_cache": 9.0,
+   "cost_10k_docs_80pct_cached": 7.4
+  },
+  {
+   "model": "DeepSeek V4.1 Flash",
+   "id": "deepseek-flash",
+   "licence": "open, MIT",
+   "price": {
+    "in": 0.3,
+    "out": 1.2,
+    "cached": 0.006
+   },
+   "aa": 32,
+   "med": 41,
+   "verified": true,
+   "src": "https://api-docs.deepseek.com/quick_start/pricing/",
+   "note": "unchanged, peak rate; off-peak 0.15/0.60/0.003 ($9.00); peak hours 01:00-04:00 and 06:00-10:00 UTC weekdays; server-side search/fetch results billed as model tokens since 18 Nov; no DeepSeek news since 13 Nov (api-docs.deepseek.com/news/ itself returns 404, newest item news261113); AA 32 (max, 32.40, down from 33 under v5.0.2); Healthcare & Medical 41 (41.32); HealthBench Professional 50.7% (older 'V4.1 Flash (Max)' entry)",
+   "this_week": "price unchanged; change log still ends 13 Nov; AA 32 and Med 41 unchanged",
+   "cost_10k_docs_no_cache": 18.0,
+   "cost_10k_docs_80pct_cached": 8.59
+  },
+  {
+   "model": "Mistral Large 4",
+   "id": "mistral-large-4",
+   "licence": "open weights, Mistral Ecosystem Open Weight License (v26.10)",
+   "price": {
+    "in": 0.7,
+    "out": 2.1,
+    "cached": 0.07
+   },
+   "aa": 26,
+   "med": 37,
+   "verified": true,
+   "src": "https://docs.mistral.ai/models/mistral-large-4-0",
+   "note": "unchanged on the docs model page (GA, 1,050B total / 52B active, 1M context); the licence cell now reads 'Mistral Ecosystem Open Weight License'; Mistral release notes newest entry is 30 Oct 2026 (managed search index), nothing dated 20-27 Nov; AA 26 (High, 26.12); Healthcare & Medical 37 (36.70)",
+   "this_week": "price unchanged; release notes 3 Dec are Vibe Slides and Workflows SDK v4, not a model; AA 26 and Med 37 unchanged",
+   "cost_10k_docs_no_cache": 38.5,
+   "cost_10k_docs_80pct_cached": 18.34
+  },
+  {
+   "model": "Gemini 3.8 Flash",
+   "id": "gemini-3.8-flash",
+   "licence": "closed",
+   "price": {
+    "in": 0.75,
+    "out": 3.75,
+    "cached": 0.075
+   },
+   "aa": 31,
+   "med": 38,
+   "verified": true,
+   "src": "https://aistudio.google.com/docs/pricing",
+   "note": "unchanged; 0.75/3.75/0.075 through 31 Dec 2026; 1.50/7.50/0.15 from 1 Jan 2027 ($97.50, $51.90); cache storage $0.50 per 1M tokens per hour through 31 Dec, $1.00 from 1 Jan; Batch and Flex 0.375/1.875/0.0375; AA marks it deprecated to gemini-4-hydrogen, scores from the model page: 31 (High, 30.70) and 38 (38.34 Medium, 38.26 High); HealthBench Professional 51.7%",
+   "this_week": "price unchanged, 1 Jan 2027 doubling still printed; 1 Dec: gemini-2.5-pro now routes to gemini-3.8-flash; AA 31 and Med 38 unchanged",
+   "cost_10k_docs_no_cache": 48.75,
+   "cost_10k_docs_80pct_cached": 27.15
+  },
+  {
+   "model": "GPT-6.1 Terra",
+   "id": "gpt-6.1-terra",
+   "licence": "closed",
+   "price": {
+    "in": 1,
+    "out": 5,
+    "cached": 0.05
+   },
+   "aa": 51,
+   "med": 45,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged; 30m cache write 1.25, 12h 2.50; Fast 2/10/0.10; Flex 0.50/2.50/0.025 (beta winding down); background windows 30%/40% below Standard; AA 51 (max, 51.39); Healthcare & Medical 45 (44.72); not on HealthBench Professional",
+   "this_week": "price unchanged; AA 51 and Med 45 unchanged",
+   "cost_10k_docs_no_cache": 65,
+   "cost_10k_docs_80pct_cached": 34.6
+  },
+  {
+   "model": "Qwen4 Max",
+   "id": "qwen4-max",
+   "licence": "closed (AA: not open weights)",
+   "price": {
+    "in": 1.5,
+    "out": 4.5,
+    "cached": null
+   },
+   "aa": 43,
+   "med": 48,
+   "verified": true,
+   "src": "https://www.alibabacloud.com/help/en/model-studio/qwen4-max",
+   "note": "unchanged; Model Studio page now 'Last Updated: Nov 25, 2026' and adds that qwen4-max-preview is retired, routed to qwen4-max at the standard rate with the preview discount withdrawn; Singapore (International) 1.5/4.5 with a 1M-token free quota for 90 days, 'Cache unit price' cell still blank, so no cached cost; Global deployments (Beijing, Hong Kong, Virginia, Frankfurt, Tokyo) 1.413/4.24; Batch File 0.707/2.12, Batch Chat 'limited-time 50% off'; AA's leaderboard shows a 0.075 cache-hit price, a third-party figure not on the vendor page; AA 43 (42.79); Healthcare & Medical 48 (48.23)",
+   "this_week": "price unchanged; page 'Last Updated: Dec 02, 2026', a second Virginia-scoped 1.5/4.5 row added; cache cell still blank; AA 43 and Med 48 unchanged",
+   "cost_10k_docs_no_cache": 82.5,
+   "cost_10k_docs_80pct_cached": null
+  },
+  {
+   "model": "Gemini 4 Hydrogen",
+   "id": "gemini-4-hydrogen",
+   "licence": "closed",
+   "price": {
+    "in": 1.5,
+    "out": 7.5,
+    "cached": 0.075
+   },
+   "aa": 54,
+   "med": 53,
+   "verified": true,
+   "src": "https://aistudio.google.com/docs/pricing",
+   "note": "unchanged; no scheduled change printed; free tier; Batch and Flex 0.75/3.75/0.0375; Priority 2.70/13.50/0.135; implicit caching only; AA 54 (Xhigh, 54.07); Healthcare & Medical 53 (53.34)",
+   "this_week": "price unchanged; AA 54 and Med 53 unchanged; HealthBench Professional 60.6% (xhigh) now listed",
+   "cost_10k_docs_no_cache": 97.5,
+   "cost_10k_docs_80pct_cached": 51.9
+  },
+  {
+   "model": "Grok 4.7",
+   "id": "grok-4.7",
+   "licence": "closed",
+   "price": {
+    "in": 2,
+    "out": 6,
+    "cached": 0.5
+   },
+   "aa": 35,
+   "med": 47,
+   "verified": true,
+   "src": "https://docs.grok.com/developers/pricing",
+   "note": "unchanged; requests of 200k tokens or more pay 4/12/1.00; batch 20% off; priority 2x; US regional endpoint 1.1x; the page now carries a 'Grok 4.7 Fast' section at 2x standard (4/1.00/12), available only in Cursor and Grok Build, not on the public API; grok-4.3 at 1.25/2.50/0.20 still has no release note and no AA score; release notes last updated 24 Nov, newest entry 19 Nov (grok-build-0.1 end of life); AA 35 (Xhigh, 35.37); Healthcare & Medical 47 (46.60); HealthBench Professional 55.8%",
+   "this_week": "price unchanged; docs.x.ai now 301-redirects to docs.grok.com ('SpaceXSI Docs'); release notes updated 25 Nov, newest entry 19 Nov; AA 35 and Med 47 unchanged",
+   "cost_10k_docs_no_cache": 110,
+   "cost_10k_docs_80pct_cached": 62.0
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "id": "kimi-k3.1-pro",
+   "licence": "open weights, Kimi K3.1-Pro License",
+   "price": {
+    "in": 2,
+    "out": 10,
+    "cached": 0.2
+   },
+   "aa": 47,
+   "med": 52,
+   "verified": true,
+   "src": "https://platform.kimi.ai/docs/pricing/chat",
+   "note": "unchanged, from the price page's embedded script data; 5-minute cache write 2, 1-hour 4; highspeed variant 4/20/0.20 (writes 4/8); batch at 60% of list; the platform changelog now has a November 2026 entry (privacy policy update, no day given), nothing on models or prices; AA 47 (46.55, up from 46 under v5.0.2), still the highest-ranked open-weights model; Healthcare & Medical 52 (51.62)",
+   "this_week": "price unchanged; AA 47 and Med 52 unchanged; Hosted Agents changelog 2 Dec adds agent_toolset_20261101",
+   "cost_10k_docs_no_cache": 130,
+   "cost_10k_docs_80pct_cached": 72.4
+  },
+  {
+   "model": "Claude Sonnet 5.5",
+   "id": "claude-sonnet-5-5",
+   "licence": "closed",
+   "price": {
+    "in": 2,
+    "out": 10,
+    "cached": 0.1
+   },
+   "aa": 55,
+   "med": 54,
+   "verified": true,
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "note": "unchanged; 5-minute cache write 2.50, 1-hour 4; AA 55 (max, 54.73), seventh; Healthcare & Medical 54 (54.22), sixth; HealthBench Professional 63.0%, still fourth",
+   "this_week": "price unchanged; 30 Nov: Claude Sonnet 4.5 retired on the API with Sonnet 5.5 the recommended upgrade; AA 55 and Med 54 unchanged; HealthBench Professional 63.0% now sixth among the rows that have a score",
+   "cost_10k_docs_no_cache": 130,
+   "cost_10k_docs_80pct_cached": 69.2
+  },
+  {
+   "model": "GPT-6.1 Sol",
+   "id": "gpt-6.1-sol",
+   "licence": "closed",
+   "price": {
+    "in": 2,
+    "out": 10,
+    "cached": 0.1
+   },
+   "aa": 55,
+   "med": 52,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged; the page still prints 'GPT-5.6 Sol's promotional pricing is available until November 30, 2026' and lists gpt-5.6-sol at 4/20/0.40 and gpt-6-sol at 2/10/0.20 in the all-models data; AA marks GPT-6.1 Sol deprecated to gpt-6-2-sol, scores from the model page: 55 (max, 54.66) and 52 (52.03); HealthBench Professional 65.1%, third",
+   "this_week": "price unchanged; the 'GPT-5.6 Sol promotional pricing until November 30' sentence is gone and gpt-5.6-sol now prints 5/30/0.50; AA 55 and Med 52 unchanged",
+   "cost_10k_docs_no_cache": 130,
+   "cost_10k_docs_80pct_cached": 69.2
+  },
+  {
+   "model": "GPT-6.2 Sol",
+   "id": "gpt-6.2-sol",
+   "licence": "closed",
+   "price": {
+    "in": 2,
+    "out": 10,
+    "cached": 0.1
+   },
+   "aa": 57,
+   "med": 53,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged (released 17 Nov); 30m cache write 2.50, 12h 5; Batch 1/5/0.05; Fast 4/20/0.20; Ultrafast 6/30/0.30 through 28 Feb 2027 then 12/60/0.60; background windows 30%/40% below Standard; 24 Nov: gpt-6.2-sol-healthcare configuration for the Responses API at the same 2/10/0.10 (Fast 4/20/0.20), promotional 'at least through December 31, 2026'; AA 57 (max, 57.26; xhigh 55.63, high 54.84, medium 52.43, low 40.55); Healthcare & Medical 53 (53.29); no HealthBench Professional score yet",
+   "this_week": "price unchanged; HealthBench Professional 65.4% (max) now listed; AA 57 and Med 53 unchanged",
+   "cost_10k_docs_no_cache": 130,
+   "cost_10k_docs_80pct_cached": 69.2
+  },
+  {
+   "model": "Gemini 4 Neon",
+   "id": "gemini-4-neon",
+   "licence": "closed",
+   "price": {
+    "in": 3,
+    "out": 15,
+    "cached": 0.15
+   },
+   "aa": 62,
+   "med": 60,
+   "verified": true,
+   "src": "https://aistudio.google.com/docs/pricing",
+   "note": "unchanged (GA 18 Nov); Standard 3/15/0.15 with no scheduled change printed; Batch and Flex 1.50/7.50/0.075; Priority 5.40/27/0.27; implicit caching only; not on the Free tier; AA 62 (Xhigh, 61.55, up from 61 under v5.0.2; high 59.82, medium 54.91, low 44.08), third; Healthcare & Medical 60 (60.11), second; not yet on HealthBench Professional",
+   "this_week": "price unchanged; HealthBench Professional 64.1% (xhigh) now listed; AA 62 and Med 60 unchanged",
+   "cost_10k_docs_no_cache": 195,
+   "cost_10k_docs_80pct_cached": 103.8
+  },
+  {
+   "model": "Kimi K3",
+   "id": "kimi-k3",
+   "licence": "open weights (moonshotai/Kimi-K3, 2.8T), Kimi K3 License per AA, text not read",
+   "price": {
+    "in": 3,
+    "out": 15,
+    "cached": 0.3
+   },
+   "aa": 17,
+   "med": 29,
+   "verified": true,
+   "src": "https://platform.kimi.ai/docs/pricing/chat",
+   "note": "price unchanged, from the price page's embedded script data; 5-minute cache write 3, 1-hour 6; batch at 60% of list; AA marks Kimi K3 deprecated to kimi-k3-1-pro and keeps it off the default views; the model page's embedded data carries Kimi K3 (Low) at 17 (17.42) and Healthcare & Medical 29 (29.24), while Kimi K3 (Max) prints no index score but HealthBench Professional 53.2%",
+   "this_week": "price unchanged; AA 17 and Med 29 unchanged (model page data, deprecated to K3.1 Pro)",
+   "cost_10k_docs_no_cache": 195,
+   "cost_10k_docs_80pct_cached": 108.6
+  },
+  {
+   "model": "Gemini 4 Carbon",
+   "id": "gemini-4-carbon",
+   "licence": "closed",
+   "price": {
+    "in": 4,
+    "out": 20,
+    "cached": 0.2
+   },
+   "aa": 60,
+   "med": 57,
+   "verified": true,
+   "src": "https://aistudio.google.com/docs/pricing",
+   "note": "4/20/0.20 from 1 Dec 2026, the doubling the page announced; Standard '$4.00' / '$20.00' / '$0.20, implicit caching only' with no dated clause; Batch and Flex 2/10/0.10; Priority 7.20/36/0.36; routing target for gemini-4-argon from 15 Dec; AA 60 (High, 60.13), fourth; Healthcare & Medical 57 (56.79), fifth; no HealthBench Professional score",
+   "this_week": "PRICE DOUBLED on 1 Dec as scheduled: 2/10/0.10 -> 4/20/0.20 ($130.00 -> $260.00; $69.20 -> $138.40); Batch and Flex 2/10/0.10, Priority 7.20/36/0.36; no dated clause left; from 15 Dec also receives gemini-4-argon traffic; AA 60 and Med 57 unchanged",
+   "cost_10k_docs_no_cache": 260,
+   "cost_10k_docs_80pct_cached": 138.4
+  },
+  {
+   "model": "Gemini 4 Argon",
+   "id": "gemini-4-argon",
+   "licence": "closed",
+   "price": {
+    "in": 4,
+    "out": 20,
+    "cached": 0.2
+   },
+   "aa": 51,
+   "med": 51,
+   "verified": true,
+   "src": "https://aistudio.google.com/docs/pricing",
+   "note": "4/20/0.20 from 1 Dec 2026 and deprecated the same day: 'Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) at Gemini 4 Carbon rates'; Batch and Flex 2/10/0.10; Priority 7.20/36/0.36; Contributor tier 2/10/0.10 'does not transfer automatically through the redirect'; AA 51 (High, 50.51); Healthcare & Medical 51 (51.28); HealthBench Professional 55.1%",
+   "this_week": "PRICE DOUBLED on 1 Dec as scheduled: 2/10/0.10 -> 4/20/0.20 ($260.00 / $138.40) and DEPRECATED the same day: 'Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates'; Contributor tier 2/10/0.10 does not transfer; AA 51 and Med 51 unchanged; last issue in the table",
+   "cost_10k_docs_no_cache": 260,
+   "cost_10k_docs_80pct_cached": 138.4
+  },
+  {
+   "model": "Claude Opus 5.5",
+   "id": "claude-opus-5-5",
+   "licence": "closed",
+   "price": {
+    "in": 4,
+    "out": 20,
+    "cached": 0.2
+   },
+   "aa": 59,
+   "med": 58,
+   "verified": true,
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "note": "unchanged; 5-minute cache write 5, 1-hour 8; fast mode 8/40; 23 Nov release note deprecates Claude Opus 4.5 (retirement 22 Jan 2027) and recommends migrating to Opus 5.5; AA 59 (max, 59.12), fifth; Healthcare & Medical 58 (57.92), third; HealthBench Professional 59.9%",
+   "this_week": "price unchanged; 30 Nov: fast mode removed for Claude Opus 4.8 with Opus 5.5 the recommended migration; AA 59 and Med 58 unchanged",
+   "cost_10k_docs_no_cache": 260,
+   "cost_10k_docs_80pct_cached": 138.4
+  },
+  {
+   "model": "Claude Fable 5.2",
+   "id": "claude-fable-5-2",
+   "licence": "closed",
+   "price": {
+    "in": 8,
+    "out": 40,
+    "cached": 0.2
+   },
+   "aa": 65,
+   "med": 65,
+   "verified": true,
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "note": "unchanged; 5-minute cache write 10, 1-hour 16; fast mode 16/80; AA 65 (max, 64.77; xhigh 62.22, high 61.87, medium 56.32, low 53.89), still first; first on Healthcare & Medical at 65 (65.42) and on HealthBench Professional at 67.7% (max); requires 30-day retention; Mythos 5.2 at the same price for verified organisations; 23 Nov: Enterprise Frontier Safeguards (zero data retention with Sealed Safety Data in the customer's bucket) launched in beta for 'Claude's most capable models'",
+   "this_week": "price unchanged; AA 65 and Med 65 unchanged, still first on both; HealthBench Professional best variant now xhigh 68.1% (max 67.7%); 1 Dec Managed Agents beta on Amazon Bedrock, 3 Dec Terraform provider beta",
+   "cost_10k_docs_no_cache": 520,
+   "cost_10k_docs_80pct_cached": 270.4
+  },
+  {
+   "model": "GPT-6.2 Astra",
+   "id": "gpt-6.2-astra",
+   "licence": "closed",
+   "price": {
+    "in": 8,
+    "out": 40,
+    "cached": 0.4
+   },
+   "aa": 62,
+   "med": 57,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged (released 17 Nov); 30m cache write 10, 12h 20; Batch 4/20/0.20; Fast 16/80/0.80; Ultrafast 24/120/1.20 through 28 Feb 2027 then 48/240/2.40; background windows 30%/40% below Standard; 24 Nov: gpt-6.2-astra-healthcare and gpt-6.2-astra-law configurations at the same 8/40/0.40 (healthcare Fast 16/80/0.80), promotional 'at least through December 31, 2026'; AA 62 (max, 62.19; xhigh 61.76, high 60.29, medium 57.05, low 45.65), second; Healthcare & Medical 57 (57.01), fourth; no HealthBench Professional score yet",
+   "this_week": "price unchanged; HealthBench Professional 66.3% (max) now listed, highest OpenAI row; AA 62 and Med 57 unchanged",
+   "cost_10k_docs_no_cache": 520,
+   "cost_10k_docs_80pct_cached": 276.8
+  },
+  {
+   "model": "Claude Fable 5.1",
+   "id": "claude-fable-5-1",
+   "licence": "closed",
+   "price": {
+    "in": 10,
+    "out": 50,
+    "cached": 0.25
+   },
+   "aa": 50,
+   "med": 51,
+   "verified": true,
+   "src": "https://platform.claude.com/docs/en/about-claude/pricing",
+   "note": "unchanged, still under Additional models; 5-minute cache write 12.50, 1-hour 20; AA marks it deprecated to claude-fable-5-2; the model page's best variant is now Xhigh at 50.04 (Max 49.28, last week's Max read 49.16), so 50 under the best-variant rule; Healthcare & Medical 51 (51.17, Max); HealthBench Professional 57.8%",
+   "this_week": "price unchanged; AA 50 and Med 51 unchanged; AA banner: deprecated, benchmarked every 18 hours instead of every 6",
+   "cost_10k_docs_no_cache": 650,
+   "cost_10k_docs_80pct_cached": 338.0
+  },
+  {
+   "model": "GPT-6 Astra",
+   "id": "gpt-6-astra",
+   "licence": "closed",
+   "price": {
+    "in": 10,
+    "out": 50,
+    "cached": 1.0
+   },
+   "aa": 57,
+   "med": 54,
+   "verified": true,
+   "src": "https://developers.openai.com/api/docs/pricing",
+   "note": "unchanged; 30m cache write 12.50, 12h 25; Batch and Flex 5/25/0.50; Fast 20/100/2.00 and Ultrafast 60/300/6.00 still printed; gpt-6-astra-healthcare and -law configurations added 24 Nov at 10/50/1.00; AA marks it deprecated to gpt-6-2-astra, scores from the model page: 57 (max, 56.85) and 54 (53.73); HealthBench Professional 66.0%, still second",
+   "this_week": "price unchanged; healthcare and law configurations still at 10/50/1.00 'at least through December 31, 2026'; AA 57 and Med 54 unchanged",
+   "cost_10k_docs_no_cache": 650,
+   "cost_10k_docs_80pct_cached": 362.0
+  }
+ ]
+}
